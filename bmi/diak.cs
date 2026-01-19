@@ -1,0 +1,28 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace bmi
+{
+        public class Diak
+        {
+            public string Név { get; set; }
+            public int Életkor { get; set; }
+            public int Magasság { get; set; }
+            public int Testsúly { get; set; }
+
+            public Diak(string név, int életkor, int magasság, int testsúly)
+            {
+                Név = név;
+                Életkor = Életkor;
+                Magasság = Magasság;
+                Testsúly = Testsúly;
+            }
+            public override string ToString()
+            {
+                return $"{Név}, {Életkor} éves, {Magasság} cm, {Testsúly} kg";
+            }
+        }
+}
