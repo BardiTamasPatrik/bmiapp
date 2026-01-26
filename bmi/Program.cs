@@ -45,7 +45,16 @@ namespace BMI
                     }
                     atlag /= list.Count;
                     Console.WriteLine($"d. feladat_ A diakok atlag testsulya: {atlag} kg");
-                }
+
+            string fajlba = "Név;Bmi/n";
+            foreach (var diak in list)
+            {
+                double magassagM = diak.Magasság / 100.0;
+                double bmi = diak.Testsúly / (magassagM * magassagM);
+                fajlba += $"{diak.Név};{bmi:F2}/n";
+            }
+            File.WriteAllText("egeszseges_diakok.txt", fajlba);
+        }
             } 
         }
     
