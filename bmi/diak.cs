@@ -16,9 +16,9 @@ namespace bmi
             public Diak(string név, int életkor, int magasság, int testsúly)
             {
                 Név = név;
-                Életkor = Életkor;
-                Magasság = Magasság;
-                Testsúly = Testsúly;
+                Életkor = életkor;
+                Magasság = magasság;
+                Testsúly = testsúly;
             }
             public override string ToString()
             {
