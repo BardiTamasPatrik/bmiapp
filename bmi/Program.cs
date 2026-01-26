@@ -8,8 +8,7 @@ namespace BMI
         static void Main(string[] args)
         {
             List<Diak> list = new List<Diak>();
-            string[] sorok = File.ReadAllLines("bmi.txt"
-               , System.Text.Encoding.Latin1);
+            string[] sorok = File.ReadAllLines("bmi.txt", System.Text.Encoding.Latin1);
             foreach (var sor in sorok)
             {
                 Console.WriteLine(sor);
@@ -20,7 +19,24 @@ namespace BMI
                 int testsúly = int.Parse(adatok[3]);
                 Diak d = new Diak(név, életkor, magasság, testsúly);
                 list.Add(d);
+                {
+                    foreach (var diak in list) { Console.WriteLine(d); }
+                }
+                Console.WriteLine("3. feladat: Diákok száma: " + list.Count);
+                Diak legmagasabb = list[0];
+                foreach (var diak in list)
+                {
+                    if (diak.Magasság > legmagasabb.Magasság) ;
+                    {
+                        legmagasabb = diak;
+                        }
+                    Console.WriteLine($"B. feladat: A legmagasabb diák: {legmagasabb.Név}, {legmagasabb.Magasság} cm");
+                    foreach (var Diak in list)
+                    {
+                        Console.WriteLine($"{diak.Név}: {diak.Bmi()}");
+                    }
 
+                }
             }
         }
     }

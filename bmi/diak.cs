@@ -24,5 +24,26 @@ namespace bmi
             {
                 return $"{Név}, {Életkor} éves, {Magasság} cm, {Testsúly} kg";
             }
+        public string Bmi()
+        {
+            double magassagM = Magasság / 100.0;
+            double bmi = Testsúly / (magassagM * magassagM);
+            if (bmi < 18.5)
+            {
+                return "sovány";
+            }
+            else if (bmi >= 18.5 && bmi < 25)
+            {
+                return "normál";
+            }
+            else if (bmi >= 25 && bmi < 30)
+            {
+                return "túlsúlyos";
+            }
+            else
+            {
+                return "elhízott";
+            }
         }
+    }
 }
